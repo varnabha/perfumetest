@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Storeify Watches</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header>
+        <div class="logo">STOREIFY ADMIN</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">View Site</a></li>
+                <li><a href="index.html" class="active">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <h1 class="section-title">Product Management</h1>
+
+        <div class="admin-grid">
+            <!-- Product Form -->
+            <section class="admin-card form-section">
+                <h2 id="form-title">Add New Product</h2>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    
+                    <div class="form-group">
+                        <label for="product_name">Product Name *</label>
+                        <input type="text" id="product_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="watches">Watches</option>
+                            <option value="perfumes">Perfumes</option>
+                            <option value="sunglasses">Sunglasses</option>
+                            <option value="couple accessories">Couple Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product_image_url">Image URL *</label>
+                        <input type="url" id="product_image_url" placeholder="https://..." required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="main_price">Main Price (₹) *</label>
+                            <input type="number" id="main_price" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="discount_price">Discount Price (₹)</label>
+                            <input type="number" id="discount_price" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stock_quantity">Stock Quantity *</label>
+                            <input type="number" id="stock_quantity" min="0" required>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label for="featured">
+                                <input type="checkbox" id="featured"> Featured Product
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="colour_options">Color Options (comma-separated hex codes/names)</label>
+                        <input type="text" id="colour_options" placeholder="#000000, #FFFFFF, Gold">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="short_description">Short Description *</label>
+                        <textarea id="short_description" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn" id="submit-btn">Add Product</button>
+                        <button type="button" class="btn btn-outline" id="cancel-btn" style="display: none;">Cancel Edit</button>
+                    </div>
+                    <div id="form-message"></div>
+                </form>
+            </section>
+
+            <!-- Product List -->
+            <section class="admin-card list-section">
+                <h2>Product List</h2>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Featured</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-list">
+                            <tr>
+                                <td colspan="7" class="loading">Loading products...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
